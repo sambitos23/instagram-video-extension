@@ -1,0 +1,142 @@
+/* This file contains the styling for the custom video controls. */
+
+.custom-video-controls-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+  display: flex;
+  align-items: center;
+  padding: 0 30px 5px 5px; /* Adjusted padding to avoid overlap */
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+/* This attribute is added by the content script to the video's wrapper. */
+div[data-video-container="true"] {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Show the custom controls when hovering over the video container. */
+div[data-video-container="true"]:hover .custom-video-controls-container {
+  opacity: 1;
+}
+
+.custom-video-controls-container.controls-hidden,
+.seek-overlay.controls-hidden {
+  display: none !important;
+}
+
+.custom-video-controls-container input[type="range"] {
+  -webkit-appearance: none;
+  flex-grow: 1;
+  margin: 0 12px;
+  cursor: pointer;
+  background: transparent;
+}
+.custom-video-controls-container
+  input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+}
+.custom-video-controls-container input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  margin-top: -5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.custom-video-controls-container button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "sans-serif";
+  padding: 5px;
+  cursor: pointer;
+  width: 35px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.custom-video-controls-container button:hover {
+  transform: scale(1.15);
+}
+
+.custom-video-controls-container .speed-btn {
+  font-size: 14px;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+.time-display {
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 10px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* --- STYLES for Double-tap Seek --- */
+.seek-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Stop the overlay above the controls and native mute button */
+  height: calc(100% - 65px); /* Increased safe area at the bottom */
+  z-index: 99; /* Below controls, but above video */
+  display: flex;
+  pointer-events: none; /* Make the container non-interactive */
+}
+
+.seek-left,
+.seek-right {
+  width: 50%;
+  height: 100%;
+  pointer-events: auto; /* Re-enable pointer events for the children */
+  /* For debugging, uncomment below line */
+  /* background: rgba(255, 0, 0, 0.2); */
+}
+
+/* Seek Feedback Animation */
+.seek-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  z-index: 101; /* Must be above everything */
+  pointer-events: none; /* So it cannot be clicked */
+  animation: fade-out-seek 0.8s ease-out forwards;
+}
+
+@keyframes fade-out-seek {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -70px) scale(1.1);
+  }
+}
